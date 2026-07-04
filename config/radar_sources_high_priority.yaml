@@ -1,0 +1,119 @@
+# RadarBot high-priority sources
+# Purpose: regular monitoring + normal digest threshold
+# Profile: backend automation, scraping/data extraction, Telegram bots, API integrations,
+# AI workflows, Web3 security/data/bots/trading alerts with risk flags.
+
+telegram_channels:
+  - id: tg_pixeltechspec
+    handle: "@pixeltechspec"
+    title: "Pixel | Заказы для Тех-спецов"
+    priority: high
+    min_score: 45
+    tags: [ru, techspec, automation, crm, bots, direct_projects]
+
+  - id: tg_job_for_bots
+    handle: "@job_for_bots"
+    title: "Работа для ботов / Telegram bot projects"
+    priority: high
+    min_score: 45
+    tags: [ru, telegram_bots, mini_apps, ai, crm, direct_projects]
+
+  - id: tg_freelancetaverna
+    handle: "@freelancetaverna"
+    title: "Фриланс Таверна"
+    priority: high
+    min_score: 55
+    tags: [ru, freelance, automation, techspec, noisy_but_useful]
+
+  - id: tg_digitaltender
+    handle: "@digitaltender"
+    title: "DIGITAL Tender"
+    priority: high
+    min_score: 55
+    tags: [ru, digital_orders, development, automation, api]
+
+  - id: tg_search_techspec
+    handle: "@search_techspec"
+    title: "Ищу Техспец"
+    priority: high
+    min_score: 55
+    tags: [ru, techspec, crm, getcourse, tilda, api, aggregator]
+
+  - id: tg_webfrl
+    handle: "@webfrl"
+    title: "Web Freelance"
+    priority: high
+    min_score: 60
+    tags: [ru, webdev, fullstack, bots, api, noisy]
+
+  - id: tg_freelansim_ru
+    handle: "@freelansim_ru"
+    title: "Хабр Фриланс"
+    priority: high
+    enabled: false
+    status: archived_closed
+    min_score: 60
+    notes: "source_archived; service_closed; Habr Freelance closed on 2025-02-28"
+    tags: [ru, habr_freelance, aggregator, bots, parsing, development]
+
+telegram_web_feeds:
+  - id: tg_freelanceroff
+    url: "https://t.me/Freelanceroff"
+    title: "Freelancer.com live projects"
+    priority: high
+    min_score: 55
+    parser: telegram_public
+    tags: [en, freelancer_feed, projects, marketplace]
+
+  - id: tg_upwork_webdev
+    url: "https://t.me/upworkwd"
+    title: "Upwork WebDev Projects"
+    priority: high
+    min_score: 65
+    parser: telegram_public
+    tags: [en, upwork_feed, webdev, nodejs, api, noisy]
+
+web_sources:
+  - id: algora_bounties
+    title: "Algora bounties"
+    type: algora
+    platform: algora
+    parser: algora_bounty
+    url: "https://algora.io/bounties"
+    priority: high
+    enabled: false
+    source_status: manual_later
+    disabled_reason: "Login wall confirmed during controlled dry-run; no auth/browser for MVP"
+    contactability: bounty_page_or_github
+    first_batch: true
+    requires_account: false
+    actionability: medium
+    source_base: 7
+    min_score: 75
+    tags: [en, bounties, oss, development, disabled]
+
+  - id: freelancehunt_web
+    title: "Freelancehunt Projects"
+    type: generic_cards
+    url: "https://freelancehunt.com/projects"
+    priority: high
+    enabled: false
+    source_status: manual_later
+    disabled_reason: "Login wall confirmed during controlled dry-runs; no browser/auth for MVP"
+    min_score: 62
+    use_warmup: true
+    request_delay_range: [1.5, 4.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [ru, ua, marketplace, projects, development]
+
+  - id: habr_freelance_web
+    title: "Habr Freelance tasks"
+    type: generic_cards
+    url: "https://freelance.habr.com/tasks"
+    priority: high
+    enabled: false
+    status: archived_closed
+    min_score: 60
+    notes: "source_archived; service_closed; Habr Freelance closed on 2025-02-28"
+    tags: [ru, marketplace, programming, bots, parsing]

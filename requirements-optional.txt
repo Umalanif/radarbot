@@ -1,0 +1,3 @@
+# Optional diagnostic stack only.
+# Normal MVP runs (`sources`, `scan --dry-run`, `scan --send`) use requirements.txt only.
+camoufox[geoip]>=0.4.11

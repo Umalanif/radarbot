@@ -1,0 +1,42 @@
+{
+  "comments": "Sanitized sample based on the current public Himalayas jobs API shape.",
+  "updatedAt": 1782923778,
+  "offset": 0,
+  "limit": 20,
+  "totalCount": 1,
+  "jobs": [
+    {
+      "title": "Contract Node.js Automation Engineer",
+      "excerpt": "Build backend workflow automation and API integrations for a remote product team.",
+      "companyName": "Acme Remote",
+      "companySlug": "acme-remote",
+      "companyLogo": "https://cdn.example.com/acme.png",
+      "employmentType": "Contractor",
+      "minSalary": 80,
+      "maxSalary": 120,
+      "salaryPeriod": "hour",
+      "seniority": "mid",
+      "currency": "USD",
+      "locationRestrictions": [
+        "Worldwide"
+      ],
+      "timezoneRestrictions": [
+        "UTC-5",
+        "UTC+2"
+      ],
+      "categories": [
+        "Node.js",
+        "TypeScript",
+        "Automation"
+      ],
+      "parentCategories": [
+        "Backend"
+      ],
+      "description": "<p>Need a contractor to build API integrations, webhooks, and backend automation flows.</p>",
+      "pubDate": "2026-06-30T08:00:00Z",
+      "expiryDate": "2026-07-31T08:00:00Z",
+      "applicationLink": "https://himalayas.app/jobs/contract-nodejs-automation-engineer/apply",
+      "guid": "https://himalayas.app/jobs/contract-nodejs-automation-engineer"
+    }
+  ]
+}

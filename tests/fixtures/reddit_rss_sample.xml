@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Reddit sample</title>
+  <entry>
+    <title>[Hiring] Need Node.js + TypeScript automation contractor</title>
+    <author>
+      <name>founder_automation</name>
+    </author>
+    <updated>2026-06-30T10:30:00+00:00</updated>
+    <published>2026-06-30T10:15:00+00:00</published>
+    <category term="forhire" label="r/forhire" />
+    <link rel="alternate" href="https://www.reddit.com/r/forhire/comments/abc123/hiring_need_nodejs_typescript_automation/" />
+    <content type="html">&lt;p&gt;Looking for a backend contractor to build automation and API integrations for an MVP.&lt;/p&gt;
+&lt;p&gt;DM me or email founder@example.com. Reach out on Telegram: &lt;a href="https://t.me/founderautomation"&gt;t.me/founderautomation&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Discord: &lt;a href="https://discord.gg/devteam"&gt;discord.gg/devteam&lt;/a&gt; GitHub: &lt;a href="https://github.com/acme-labs"&gt;github.com/acme-labs&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Apply: &lt;a href="https://jobs.acme.dev/apply/backend-automation"&gt;jobs.acme.dev&lt;/a&gt; Company: &lt;a href="https://acme.dev"&gt;acme.dev&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>

@@ -1,0 +1,391 @@
+# RadarBot archived direct marketplace sources
+# These sources are preserved outside the default config set because they are not actionable
+# without a marketplace account and do not expose direct client contacts for MVP use.
+
+web_sources:
+  - id: freelancer_scraping
+    title: "Freelancer.com - scraping"
+    type: freelancer_api
+    url: "https://www.freelancer.com/api/projects/0.1/projects/active/"
+    query: "web scraping data extraction parser scraping automation"
+    priority: high
+    min_score: 55
+    tags: [en, marketplace, scraping, data_extraction]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: freelancer_telegram
+    title: "Freelancer.com - Telegram bot/API projects"
+    type: freelancer_api
+    url: "https://www.freelancer.com/api/projects/0.1/projects/active/"
+    query: "telegram bot bot api mini app telegram api"
+    priority: high
+    min_score: 55
+    tags: [en, marketplace, telegram_bots, api]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: freelancer_automation
+    title: "Freelancer.com - automation/API"
+    type: freelancer_api
+    url: "https://www.freelancer.com/api/projects/0.1/projects/active/"
+    query: "automation api integration zapier make n8n workflow"
+    priority: high
+    min_score: 55
+    tags: [en, marketplace, automation, api, n8n, make, zapier]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: freelancer_ai
+    title: "Freelancer.com - AI agents"
+    type: freelancer_api
+    url: "https://www.freelancer.com/api/projects/0.1/projects/active/"
+    query: "openai chatgpt llm ai agent automation"
+    priority: high
+    min_score: 58
+    tags: [en, marketplace, ai, llm, automation]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: freelancer_chrome
+    title: "Freelancer.com - Chrome extensions"
+    type: freelancer_api
+    url: "https://www.freelancer.com/api/projects/0.1/projects/active/"
+    query: "chrome extension browser automation extension scraping"
+    priority: high
+    min_score: 58
+    tags: [en, marketplace, chrome_extension, browser_automation]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: freelancer_dashboard
+    title: "Freelancer.com - dashboards/CRM"
+    type: freelancer_api
+    url: "https://www.freelancer.com/api/projects/0.1/projects/active/"
+    query: "crm dashboard automation api integration analytics"
+    priority: high
+    min_score: 60
+    tags: [en, marketplace, crm, dashboard, analytics]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: pph_tech
+    title: "PeoplePerHour - Technology"
+    type: peopleperhour
+    url: "https://www.peopleperhour.com/freelance-jobs/technology-programming"
+    priority: high
+    min_score: 60
+    use_warmup: true
+    request_delay_range: [1.5, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, marketplace, technology, programming]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: pph_coding
+    title: "PeoplePerHour - Programming & Coding"
+    type: peopleperhour
+    url: "https://www.peopleperhour.com/freelance-jobs/technology-programming/programming-coding"
+    priority: high
+    min_score: 60
+    use_warmup: true
+    request_delay_range: [1.5, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, marketplace, programming, coding]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: pph_data
+    title: "PeoplePerHour - Data Science"
+    type: peopleperhour
+    url: "https://www.peopleperhour.com/freelance-jobs/technology-programming/data-science-analysis"
+    priority: high
+    min_score: 60
+    use_warmup: true
+    request_delay_range: [1.5, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, marketplace, data, analytics, scraping]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: pph_web
+    title: "PeoplePerHour - Website Development"
+    type: peopleperhour
+    url: "https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development"
+    priority: high
+    min_score: 68
+    use_warmup: true
+    request_delay_range: [1.5, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, marketplace, webdev, noisy_frontend]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: upwork_web_scraping
+    title: "Upwork skill page - Web Scraping"
+    type: generic_cards
+    url: "https://www.upwork.com/freelance-jobs/web-scraping/"
+    priority: high
+    min_score: 60
+    use_warmup: true
+    request_delay_range: [2.0, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, upwork, scraping, data_extraction]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: upwork_telegram_api
+    title: "Upwork skill page - Telegram API"
+    type: generic_cards
+    url: "https://www.upwork.com/freelance-jobs/telegram-api/"
+    priority: high
+    min_score: 60
+    use_warmup: true
+    request_delay_range: [2.0, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, upwork, telegram_api, bots]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_upwork_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    reason: direct_upwork_api_source_not_telegram_aggregator
+    archived_at: "2026-07-01"
+
+  - id: upwork_api_integration
+    title: "Upwork skill page - API Integration"
+    type: generic_cards
+    url: "https://www.upwork.com/freelance-jobs/api-integration/"
+    priority: high
+    min_score: 60
+    use_warmup: true
+    request_delay_range: [2.0, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, upwork, api, integration]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: upwork_zapier
+    title: "Upwork skill page - Zapier"
+    type: generic_cards
+    url: "https://www.upwork.com/freelance-jobs/zapier/"
+    priority: high
+    min_score: 62
+    use_warmup: true
+    request_delay_range: [2.0, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, upwork, zapier, automation]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: upwork_automation
+    title: "Upwork skill page - Automation"
+    type: generic_cards
+    url: "https://www.upwork.com/freelance-jobs/automation/"
+    priority: high
+    min_score: 62
+    use_warmup: true
+    request_delay_range: [2.0, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, upwork, automation, workflows]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: upwork_nodejs
+    title: "Upwork skill page - Node.js"
+    type: generic_cards
+    url: "https://www.upwork.com/freelance-jobs/nodejs/"
+    priority: high
+    min_score: 65
+    use_warmup: true
+    request_delay_range: [2.0, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, upwork, nodejs, backend]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: upwork_browser_extension
+    title: "Upwork skill page - Browser Extension"
+    type: generic_cards
+    url: "https://www.upwork.com/freelance-jobs/browser-extension/"
+    priority: high
+    min_score: 62
+    use_warmup: true
+    request_delay_range: [2.0, 5.0]
+    max_retries: 2
+    allow_curl_cffi_fallback: true
+    tags: [en, upwork, browser_extension, chrome_extension]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: workana_it
+    title: "Workana IT projects"
+    type: generic_cards
+    url: "https://www.workana.com/jobs?category=it-programming"
+    priority: low
+    min_score: 75
+    tags: [latam, marketplace, it_programming, multilingual_noise]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: truelancer_web_scraping
+    title: "Truelancer - Web Scraping jobs"
+    type: generic_cards
+    url: "https://www.truelancer.com/freelance-web-scraping-jobs"
+    priority: low
+    min_score: 75
+    tags: [en, marketplace, scraping, noisy]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: truelancer_api
+    title: "Truelancer - API / Backend jobs"
+    type: generic_cards
+    url: "https://www.truelancer.com/freelance-api-jobs"
+    priority: low
+    min_score: 75
+    tags: [en, marketplace, api, backend, noisy]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"
+
+  - id: guru_programming
+    title: "Guru programming projects"
+    type: generic_cards
+    url: "https://www.guru.com/d/jobs/c/programming-development/"
+    priority: low
+    min_score: 75
+    tags: [en, marketplace, programming, old_school, parser_needs_tuning]
+    enabled: false
+    archived: true
+    source_status: archived_disabled
+    archive_reason: not_actionable_without_marketplace_account
+    contactability: platform_only
+    requires_account: true
+    actionability: zero
+    archived_at: "2026-07-01"

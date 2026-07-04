@@ -1,0 +1,896 @@
+# RadarBot low-priority / fallback sources
+# Purpose: keep coverage broad, but use higher min_score, lower max_items_per_day,
+# and risk/noise flags. These sources should not dominate the main digest.
+
+telegram_channels:
+  - id: tg_frilans
+    handle: "@frilans"
+    title: "Фриланс | Удаленная работа"
+    priority: low
+    min_score: 75
+    tags: [ru, broad_freelance, noisy]
+
+  - id: tg_job_developer
+    handle: "@job_developer"
+    title: "Фриланс для разработчиков"
+    priority: low
+    min_score: 72
+    tags: [ru, developers, freelance, noisy]
+
+  - id: tg_freevacanciesit
+    handle: "@FreeVacanciesIT"
+    title: "IT Фриланс | Вакансии"
+    priority: low
+    min_score: 78
+    tags: [ru, it_jobs, fulltime_noise, fallback]
+
+  - id: tg_freelance_dev_work
+    handle: "@freelance_dev_work"
+    title: "Kwork разработка и IT"
+    priority: low
+    min_score: 75
+    tags: [ru, kwork, aggregator, noisy]
+
+  - id: tg_workayte
+    handle: "@workayte"
+    title: "Работа в ИТ"
+    priority: low
+    min_score: 80
+    tags: [ru, it_jobs, fulltime_noise, fallback]
+
+  - id: tg_freelancehunt_projects
+    handle: "@FreelancehuntProjects"
+    title: "Freelancehunt Projects"
+    priority: low
+    min_score: 70
+    tags: [ru, ua, marketplace_feed, aggregator]
+
+  - id: tg_itfreelancers
+    handle: "@itfreelancers"
+    title: "IT Freelancers"
+    priority: low
+    min_score: 78
+    tags: [en, freelance, remote, contract, low_volume]
+
+  - id: tg_ai_india_jobs
+    handle: "@AiIndiaJobs"
+    title: "AI India Jobs"
+    priority: low
+    min_score: 82
+    tags: [en, ai, n8n, automation, india_market, fulltime_noise]
+
+  - id: tg_laborx
+    handle: "@laborx"
+    title: "LaborX"
+    priority: low
+    min_score: 82
+    tags: [en, web3, laborx, marketplace, noisy]
+
+  - id: tg_laborx_web3_jobs
+    type: telegram
+    handle: "LaborXWeb3Jobs"
+    url: "https://t.me/LaborXWeb3Jobs"
+    public_url: "https://t.me/s/LaborXWeb3Jobs"
+    title: "LaborX Web3 Jobs"
+    priority: low
+    enabled: true
+    min_score: 82
+    tags: [en, web3, crypto, blockchain, jobs, audit, bots, noisy]
+    access:
+      telethon: true
+      public_fallback: true
+
+  - id: tg_remoteweb3jobs
+    handle: "@remoteweb3jobs"
+    title: "Remote Web3 / AI Jobs"
+    priority: low
+    min_score: 85
+    tags: [en, web3, ai, fulltime_noise, fallback]
+
+telegram_web_feeds:
+  - id: tg_react_upwork
+    url: "https://t.me/ReactUpworkJobs"
+    title: "React/Next.js Upwork Jobs"
+    priority: low
+    min_score: 78
+    parser: telegram_public
+    tags: [en, upwork_feed, react, frontend_noise, nodejs_possible]
+
+  - id: tg_laborx_web_feed
+    url: "https://t.me/LaborXWeb3Jobs"
+    title: "LaborX Web3 Jobs feed"
+    priority: low
+    min_score: 82
+    parser: telegram_public
+    tags: [en, web3, jobs, security, trading_bots, risky]
+
+  - id: tg_unicastjobs
+    url: "https://t.me/unicastjobs"
+    title: "Unicast Web3 Jobs"
+    priority: low
+    min_score: 88
+    parser: telegram_public
+    tags: [en, web3, jobs, fulltime_noise]
+
+  - id: tg_cryptojobslist
+    url: "https://t.me/cryptojobslist"
+    title: "CryptoJobsList"
+    priority: low
+    min_score: 88
+    parser: telegram_public
+    tags: [en, crypto_jobs, web3, fulltime_noise]
+
+  - id: tg_remotecrypto
+    url: "https://t.me/remotejobshg"
+    title: "Remote Crypto Jobs"
+    priority: low
+    min_score: 88
+    parser: telegram_public
+    tags: [en, crypto_jobs, remote, fulltime_noise]
+
+  - id: tg_remotejobs
+    url: "https://t.me/remotejobss"
+    title: "Remote Jobs"
+    priority: low
+    min_score: 90
+    parser: telegram_public
+    tags: [en, broad_remote_jobs, fulltime_noise]
+
+web_sources:
+  - id: laborx_freelance
+    title: "LaborX freelance / gigs"
+    type: generic_cards
+    url: "https://laborx.com/gigs"
+    priority: low
+    enabled: false
+    source_status: manual_later
+    disabled_reason: "Login wall confirmed during controlled dry-runs; no browser/auth for MVP"
+    min_score: 82
+    tags: [en, web3, marketplace, audit, bots, trading_alerts, risky]
+
+  - id: kwork_projects
+    title: "Kwork projects"
+    type: generic_cards
+    url: "https://kwork.ru/projects"
+    priority: low
+    enabled: false
+    source_status: manual_later
+    disabled_reason: "Login wall confirmed during controlled dry-runs; no browser/auth for MVP"
+    min_score: 78
+    tags: [ru, marketplace, price_intelligence, noisy]
+
+  - id: hn_who_is_hiring
+    title: "Hacker News Ask HN: Who is hiring?"
+    type: hn_algolia
+    parser: hn_algolia
+    url: "https://hn.algolia.com/api/v1/search_by_date"
+    query: "Ask HN: Who is hiring?"
+    enabled: true
+    source_status: active_test
+    priority: low
+    first_batch: true
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: high
+    source_base: 10
+    min_score: 70
+    tags: [en, hn, remote_jobs, company_visible, apply_links]
+
+  - id: hn_contract_remote_search
+    title: "Hacker News contract remote search"
+    type: hn_algolia
+    parser: hn_algolia
+    url: "https://hn.algolia.com/api/v1/search_by_date"
+    query: "contract remote TypeScript OR Node.js OR automation OR API"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: high
+    source_base: 8
+    min_score: 75
+    tags: [en, hn, contract, remote, backend, automation]
+
+  - id: remoteok_api
+    title: "RemoteOK API"
+    type: api
+    parser: remoteok_api
+    platform: remoteok
+    url: "https://remoteok.com/api"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: medium
+    require_contract_or_freelance_signal: true
+    source_base: 5
+    min_score: 85
+    tags: [en, remote_jobs, remoteok, fulltime_noise, normalized]
+
+  - id: jobicy_remote_dev
+    title: "Jobicy remote dev"
+    type: jobicy_api
+    parser: jobicy_api
+    platform: jobicy
+    url: "https://jobicy.com/api/v2/remote-jobs"
+    params:
+      tag: dev
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: medium
+    require_contract_or_freelance_signal: true
+    source_base: 5
+    min_score: 85
+    tags: [en, remote_jobs, dev, jobicy, fulltime_noise]
+
+  - id: weworkremotely_programming_rss
+    title: "We Work Remotely programming RSS"
+    type: rss
+    parser: generic_job_rss
+    platform: weworkremotely
+    url: "https://weworkremotely.com/categories/remote-programming-jobs.rss"
+    enabled: true
+    source_status: active_test
+    priority: low
+    first_batch: true
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: medium
+    require_contract_or_freelance_signal: true
+    source_base: 5
+    min_score: 85
+    tags: [en, remote_jobs, programming, weworkremotely, fulltime_noise]
+
+  - id: weworkremotely_fullstack_rss
+    title: "We Work Remotely full-stack RSS"
+    type: rss
+    parser: generic_job_rss
+    platform: weworkremotely
+    url: "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: medium
+    require_contract_or_freelance_signal: true
+    source_base: 5
+    min_score: 88
+    tags: [en, remote_jobs, fullstack, weworkremotely, fulltime_noise]
+
+  - id: remotive_software_dev_rss
+    title: "Remotive software dev RSS"
+    type: rss
+    parser: generic_job_rss
+    platform: remotive
+    url: "https://remotive.com/remote-jobs/software-dev.rss"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: medium
+    require_contract_or_freelance_signal: true
+    source_base: 5
+    min_score: 85
+    tags: [en, remote_jobs, software_dev, remotive, fulltime_noise]
+
+  - id: himalayas_contract_remote_api
+    title: "Himalayas contract remote API"
+    type: himalayas_api
+    parser: himalayas_api
+    platform: himalayas
+    url: "https://himalayas.app/jobs/api/search"
+    params:
+      employment_type: Contractor
+      q: "Node.js OR TypeScript OR automation OR API"
+    enabled: true
+    source_status: active_test
+    priority: low
+    first_batch: true
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: medium
+    source_base: 6
+    min_score: 80
+    tags: [en, remote_jobs, contract, himalayas, backend, automation]
+
+  - id: himalayas_part_time_remote_api
+    title: "Himalayas part-time remote API"
+    type: himalayas_api
+    parser: himalayas_api
+    platform: himalayas
+    url: "https://himalayas.app/jobs/api/search"
+    params:
+      employment_type: Part Time
+      q: "backend OR automation OR API OR TypeScript"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: company_visible_or_external_apply
+    requires_account: false
+    actionability: medium
+    source_base: 5
+    min_score: 82
+    tags: [en, remote_jobs, part_time, himalayas, backend, automation]
+
+  - id: reddit_forhire_hiring_rss
+    title: "Reddit r/forhire [Hiring] RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/forhire/search.rss?q=%5BHiring%5D&restrict_sr=1&sort=new"
+    enabled: true
+    source_status: active_test
+    priority: low
+    first_batch: true
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_forhire_contract_rss
+    title: "Reddit r/forhire contract/freelance RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/forhire/search.rss?q=contract%20OR%20freelance%20OR%20developer%20OR%20automation%20OR%20backend&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_jobbit_hiring_rss
+    title: "Reddit r/jobbit [HIRING] RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/jobbit/new/.rss"
+    enabled: true
+    source_status: active_test
+    priority: low
+    first_batch: true
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    required_title_markers: ["[HIRING]"]
+    allow_empty_result: true
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_hiring_new_rss
+    title: "Reddit r/hiring new RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/hiring/new/.rss"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_remotejobs_new_rss
+    title: "Reddit r/RemoteJobs new RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/RemoteJobs/new/.rss"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_remotework_new_rss
+    title: "Reddit r/remotework new RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/remotework/new/.rss"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_freelance_forhire_rss
+    title: "Reddit r/freelance_forhire new RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/freelance_forhire/new/.rss"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_slavelabour_hiring_rss
+    title: "Reddit r/slavelabour [TASK] developer RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/slavelabour/search.rss?q=%5BTASK%5D%20developer%20OR%20bot%20OR%20automation%20OR%20API%20OR%20scraping&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 5
+    min_score: 70
+    require_strong_profile_match: true
+    notes: "Very low-budget/noisy. Keep low priority and stricter min_score."
+
+  - id: reddit_startups_dev_search_rss
+    title: "Reddit r/startups developer search RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/startups/search.rss?q=%22looking%20for%20developer%22%20OR%20%22need%20developer%22%20OR%20contractor%20OR%20freelance%20OR%20MVP%20OR%20automation&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_saas_dev_search_rss
+    title: "Reddit r/SaaS developer search RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/SaaS/search.rss?q=%22looking%20for%20developer%22%20OR%20%22need%20developer%22%20OR%20automation%20OR%20API%20OR%20MVP%20OR%20contractor%20OR%20freelance&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_webdev_hiring_rss
+    title: "Reddit r/webdev hiring RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/webdev/search.rss?q=hiring%20OR%20contract%20OR%20freelance%20OR%20%22looking%20for%20developer%22&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_node_hiring_rss
+    title: "Reddit r/node hiring RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/node/search.rss?q=hiring%20OR%20contract%20OR%20freelance%20OR%20backend%20OR%20automation%20OR%20API&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_typescript_hiring_rss
+    title: "Reddit r/typescript hiring RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/typescript/search.rss?q=hiring%20OR%20contract%20OR%20freelance%20OR%20backend%20OR%20automation%20OR%20API&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_entrepreneur_dev_search_rss
+    title: "Reddit r/Entrepreneur developer search RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/Entrepreneur/search.rss?q=%22looking%20for%20developer%22%20OR%20%22need%20developer%22%20OR%20MVP%20OR%20automation%20OR%20API%20OR%20SaaS&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_smallbusiness_automation_rss
+    title: "Reddit r/smallbusiness automation RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/smallbusiness/search.rss?q=automation%20OR%20API%20OR%20scraping%20OR%20Zapier%20OR%20Make%20OR%20developer&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 5
+    min_score: 70
+    require_strong_profile_match: true
+
+  - id: reddit_nocode_automation_rss
+    title: "Reddit r/nocode automation RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/nocode/search.rss?q=automation%20OR%20API%20OR%20Zapier%20OR%20Make%20OR%20Airtable%20OR%20developer&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 5
+    min_score: 70
+    require_strong_profile_match: true
+
+  - id: reddit_webscraping_jobs_rss
+    title: "Reddit r/webscraping jobs RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/webscraping/search.rss?q=hiring%20OR%20contract%20OR%20freelance%20OR%20paid%20OR%20job%20OR%20project&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 10
+    min_score: 60
+
+  - id: reddit_web3_jobs_rss
+    title: "Reddit r/web3 jobs RSS"
+    type: rss
+    platform: reddit
+    parser: reddit_rss
+    url: "https://www.reddit.com/r/web3/search.rss?q=hiring%20OR%20contract%20OR%20freelance%20OR%20bot%20OR%20automation%20OR%20monitoring%20OR%20typescript&restrict_sr=1&sort=new"
+    enabled: false
+    source_status: test_later
+    priority: low
+    contactability: reddit_author_or_direct_contact
+    requires_account: false
+    actionability: high
+    lookback_hours: 24
+    max_items_per_run: 25
+    no_auto_dm: true
+    source_base: 5
+    min_score: 70
+    require_strong_profile_match: true
+
+  - id: opire_bounties
+    title: "Opire bounties"
+    type: opire
+    platform: opire
+    parser: opire_bounty
+    url: "https://api.opire.dev/rewards"
+    priority: low
+    enabled: true
+    source_status: active_test
+    contactability: bounty_page_or_github
+    first_batch: true
+    requires_account: false
+    actionability: medium
+    source_base: 7
+    min_score: 75
+    tags: [en, oss, bounties, github, development, disabled]
+
+  - id: github_bounty_issues
+    title: "GitHub bounty issues"
+    type: github_search
+    platform: github
+    parser: github_issue
+    url: "https://api.github.com/search/issues"
+    priority: low
+    enabled: true
+    source_status: active_test
+    contactability: github_public
+    first_batch: true
+    requires_account: false
+    actionability: medium
+    source_base: 6
+    min_score: 75
+    avoid_global_noisy_search: true
+    queries:
+      - "label:bounty language:TypeScript"
+      - "label:bounty language:JavaScript"
+      - "\"bounty\" \"Node.js\" \"automation\""
+      - "\"paid\" \"API integration\" \"TypeScript\""
+      - "\"reward\" \"telegram bot\""
+      - "\"bounty\" \"web scraping\""
+    tags: [en, oss, github, bounty, curated, disabled]
+
+  - id: github_help_wanted_paid
+    title: "GitHub help wanted paid issues"
+    type: github_search
+    platform: github
+    parser: github_issue
+    url: "https://api.github.com/search/issues"
+    priority: low
+    enabled: false
+    source_status: test_later
+    contactability: github_public
+    requires_account: false
+    actionability: medium
+    source_base: 5
+    min_score: 78
+    avoid_global_noisy_search: true
+    queries:
+      - "label:\"help wanted\" \"paid\""
+      - "label:\"good first issue\" \"bounty\""
+      - "\"paid contributor\" \"TypeScript\""
+      - "\"looking for contributor\" \"Node.js\""
+    tags: [en, oss, github, paid, curated, disabled]
+
+  - id: github_telegram_bot_issues
+    title: "GitHub Telegram bot issues"
+    type: github_search
+    platform: github
+    parser: github_issue
+    url: "https://api.github.com/search/issues"
+    priority: low
+    enabled: true
+    source_status: active_test
+    contactability: github_public
+    first_batch: true
+    requires_account: false
+    actionability: medium
+    source_base: 6
+    min_score: 75
+    avoid_global_noisy_search: true
+    queries:
+      - "\"telegram bot\" \"bounty\""
+      - "\"telegram bot\" \"paid\""
+      - "\"telegram bot\" \"help wanted\" \"TypeScript\""
+      - "\"bot\" \"Node.js\" \"reward\""
+    tags: [en, oss, github, telegram_bot, curated, disabled]
+
+  - id: github_automation_bounty_issues
+    title: "GitHub automation bounty issues"
+    type: github_search
+    platform: github
+    parser: github_issue
+    url: "https://api.github.com/search/issues"
+    priority: low
+    enabled: false
+    source_status: test_later
+    contactability: github_public
+    requires_account: false
+    actionability: medium
+    source_base: 6
+    min_score: 75
+    avoid_global_noisy_search: true
+    queries:
+      - "\"automation\" \"bounty\" \"TypeScript\""
+      - "\"API integration\" \"bounty\""
+      - "\"scraper\" \"paid\" \"Node.js\""
+      - "\"browser automation\" \"help wanted\""
+    tags: [en, oss, github, automation, curated, disabled]
+
+  - id: github_web3_security_bounty_issues
+    title: "GitHub web3 security bounty issues"
+    type: github_search
+    platform: github
+    parser: github_issue
+    url: "https://api.github.com/search/issues"
+    priority: low
+    enabled: false
+    source_status: test_later
+    contactability: github_public
+    requires_account: false
+    actionability: medium
+    source_base: 7
+    min_score: 78
+    avoid_global_noisy_search: true
+    queries:
+      - "\"smart contract audit\" \"bounty\""
+      - "\"security review\" \"bounty\" \"Solidity\""
+      - "\"invariant testing\" \"reward\""
+      - "\"Foundry\" \"audit\" \"paid\""
+      - "\"wallet monitoring\" \"bounty\""
+      - "\"transaction monitoring\" \"reward\""
+    tags: [en, oss, github, web3_security, curated, disabled]
+
+  - id: twine_jobs
+    title: "Twine freelance jobs"
+    type: generic_cards
+    url: "https://www.twine.net/jobs"
+    priority: low
+    enabled: false
+    source_status: manual_later
+    disabled_reason: "Login wall confirmed during controlled dry-runs; no browser/auth for MVP"
+    min_score: 78
+    tags: [en, marketplace, broad_freelance, parser_needs_tuning]
+
+manual_or_later_sources:
+  - id: contra
+    title: "Contra opportunities"
+    url: "https://contra.com/features/find-freelance-jobs"
+    priority: low
+    min_score: 80
+    parser: manual_or_browser_flow
+    enabled: false
+    source_status: manual_later
+    contactability: platform_or_external_apply_unknown
+    requires_account: unknown
+    actionability: low
+    reason: manual_or_later_source_not_ready_for_mvp_scan
+    tags: [en, high_quality, account_login, later]
+
+  - id: braintrust
+    title: "Braintrust freelance contracts"
+    url: "https://www.usebraintrust.com/"
+    priority: low
+    min_score: 85
+    parser: manual_or_browser_flow
+    enabled: false
+    source_status: manual_later
+    contactability: platform_or_external_apply_unknown
+    requires_account: unknown
+    actionability: low
+    reason: manual_or_later_source_not_ready_for_mvp_scan
+    tags: [en, high_ticket, account_login, later]
+
+  - id: malt
+    title: "Malt freelance"
+    url: "https://www.malt.com/"
+    priority: low
+    min_score: 85
+    parser: manual_or_browser_flow
+    enabled: false
+    source_status: manual_later
+    contactability: platform_or_external_apply_unknown
+    requires_account: unknown
+    actionability: low
+    reason: manual_or_later_source_not_ready_for_mvp_scan
+    tags: [eu, freelance, login, geography, later]
+
+  - id: yuno_juno
+    title: "YunoJuno freelance"
+    url: "https://www.yunojuno.com/"
+    priority: low
+    min_score: 85
+    parser: manual_or_browser_flow
+    enabled: false
+    source_status: manual_later
+    contactability: platform_or_external_apply_unknown
+    requires_account: unknown
+    actionability: low
+    reason: manual_or_later_source_not_ready_for_mvp_scan
+    tags: [uk, freelance, account_login, later]
+
+  - id: dework
+    title: "Dework bounties"
+    url: "https://dework.xyz/explore"
+    priority: low
+    min_score: 75
+    parser: browser_or_api_needed
+    enabled: false
+    source_status: manual_later
+    contactability: dao_platform_or_discord
+    requires_account: unknown
+    actionability: medium
+    reason: dao_browser_or_account_flow_possible
+    tags: [en, web3, dao, bounties, later, manual]
+
+  - id: gitcoin_bounties
+    title: "Gitcoin bounties"
+    url: "https://gitcoin.co/"
+    priority: low
+    min_score: 75
+    parser: manual_or_api_needed
+    enabled: false
+    source_status: manual_later
+    contactability: web3_platform_or_github
+    requires_account: unknown
+    actionability: medium
+    reason: web3_wallet_account_flow_possible
+    tags: [en, web3, oss, bounties, later, manual]
+
+  - id: onlydust
+    title: "OnlyDust rewards"
+    url: "https://www.onlydust.com/"
+    priority: low
+    min_score: 75
+    parser: manual_or_api_needed
+    enabled: false
+    source_status: archived_or_manual_later
+    contactability: unknown
+    requires_account: unknown
+    actionability: low
+    reason: current_site_indicates_onlydust_chapter_closes_or_needs_manual_recheck
+    tags: [en, oss, rewards, later, archived]

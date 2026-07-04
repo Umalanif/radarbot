@@ -1,0 +1,32 @@
+[
+  {
+    "id": "01TESTOPIRE0000000000000001",
+    "title": "Asynchronous Web APIs",
+    "url": "https://github.com/uswriting/zeroperl/issues/7",
+    "platform": "GitHub",
+    "featuredBy": null,
+    "claimerUsers": [],
+    "tryingUsers": [],
+    "programmingLanguages": [
+      "C"
+    ],
+    "createdAt": 1783000000000,
+    "pendingPrice": {
+      "value": 150000,
+      "unit": "USD_CENT"
+    },
+    "organization": {
+      "id": "01TESTORG000000000000000001",
+      "logoURL": "https://avatars.example.com/u/1",
+      "url": "https://github.com/uswriting",
+      "name": "uswriting"
+    },
+    "project": {
+      "id": "01TESTPROJECT0000000000001",
+      "url": "https://github.com/uswriting/zeroperl",
+      "name": "zeroperl",
+      "isPublic": true,
+      "isBotInstalled": false
+    }
+  }
+]

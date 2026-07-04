@@ -1,0 +1,60 @@
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Telethon sessions and account exports
+sessions/*.session
+sessions/*.session-journal
+sessions/*.json
+session/*.session
+session/*.session-journal
+session/*.json
+
+# SQLite databases and sidecar files
+*.sqlite
+*.sqlite3
+data/*.sqlite3
+data/*.sqlite3-*
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+
+# Runtime state, reports, previews, logs
+data/*.log
+data/*report*.json
+data/*_report.json
+data/*preview*.md
+data/*_stdout.log
+data/*stdout*.log
+data/*_digest_preview.md
+data/*_diagnostics.md
+data/collector_runtime_state.json
+*.log
+
+# Browser diagnostic profiles and cache
+browser_profiles/
+browser_profile/
+.browser_cache/
+.playwright/
+.cache/
+tmp/
+temp/
+*.tmp
+
+# Local proxy credential artifacts
+proxy_credentials*
+*proxy*credential*
+*proxy*secret*
+*.secret
+*.secrets
+*.credentials
